@@ -1,0 +1,9 @@
+{
+  "name": "electrical-mall",
+  "version": "1.0.0",
+  "description": "Backend-powered checkout for Electrical Mall",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

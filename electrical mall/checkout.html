@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Electrical Mall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><i data-lucide="zap"></i></span>
+      <span>Electrical Mall</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="project.html">Project</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search" for="site-search">
+        <i data-lucide="search"></i>
+        <input id="site-search" type="search" placeholder="Search products">
+      </label>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+      <button class="cart-button" id="cart-open" type="button"><i data-lucide="shopping-cart"></i><span>Cart</span><strong id="cart-count">0</strong></button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="status-banner" id="checkout-status" role="status">Choose Paystack to pay securely by card or mobile money.</div>
+    <div class="checkout-shell">
+      <section class="checkout-card">
+        <h2>Checkout</h2>
+        <form class="checkout-form" id="checkout-form">
+          <div class="row">
+            <label>Full name<input name="name" required></label>
+            <label>Email<input name="email" type="email" required></label>
+          </div>
+          <div class="row">
+            <label>Phone<input name="phone" required></label>
+            <label>Delivery option<select name="delivery"><option>Pickup</option><option>Delivery</option></select></label>
+          </div>
+          <label>Address<textarea name="address" rows="3" required></textarea></label>
+          <label>Payment method<select name="payment" id="payment-method"><option value="paystack">Paystack — card or Mobile Money</option><option value="cash">Cash on pickup</option></select></label>
+          <div id="paystack-payment">
+            <button class="button primary" id="paystack-pay-button" type="button">Continue to secure payment</button>
+          </div>
+          <div id="non-mobile-money-button" style="display: none;">
+            <button class="button primary" type="submit">Place order</button>
+          </div>
+        </form>
+      </section>
+      <aside class="summary-card">
+        <h3>Order summary</h3>
+        <div id="checkout-items" class="cart-items"></div>
+        <div class="cart-total"><span>Total</span><strong id="checkout-total">$0.00</strong></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <strong>Electrical Mall</strong> · Secure payments and dependable delivery.
+  </footer>
+</body>
+</html>
