@@ -16,7 +16,8 @@ function loadEnvironment() {
 loadEnvironment();
 
 const port = process.env.PORT || 3000;
-const root = __dirname;
+const publicRoot = path.join(__dirname, 'public');
+const ordersPath = path.join(__dirname, 'orders.json');
 const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
 const PAYSTACK_CALLBACK_URL = process.env.PAYSTACK_CALLBACK_URL;
 const PAYSTACK_API = 'https://api.paystack.co';
@@ -71,15 +72,14 @@ function serveFile(res, filePath) {
 }
 
 function readOrders() {
-  const filePath = path.join(root, 'orders.json');
-  if (!fs.existsSync(filePath)) {
+  if (!fs.existsSync(ordersPath)) {
     return [];
   }
-  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  return JSON.parse(fs.readFileSync(ordersPath, 'utf8'));
 }
 
 function writeOrders(orders) {
-  fs.writeFileSync(path.join(root, 'orders.json'), JSON.stringify(orders, null, 2));
+  fs.writeFileSync(ordersPath, JSON.stringify(orders, null, 2));
 }
 
 function readJsonBody(req) {
@@ -229,14 +229,14 @@ const server = http.createServer((req, res) => {
   }
 
   const requestedPath = pathname === '/' ? '/index.html' : pathname;
-  const filePath = path.join(root, requestedPath);
+  const filePath = path.join(publicRoot, requestedPath);
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     serveFile(res, filePath);
     return;
   }
 
-  serveFile(res, path.join(root, 'index.html'));
+  serveFile(res, path.join(publicRoot, 'index.html'));
 });
 
 server.listen(port, () => {
