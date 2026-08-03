@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful | Electrical Mall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><i data-lucide="zap"></i></span>
+      <span>Electrical Mall</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="project.html">Project</a>
+      <a href="orders.html">Orders</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search" for="site-search">
+        <i data-lucide="search"></i>
+        <input id="site-search" type="search" placeholder="Search products">
+      </label>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+      <button class="cart-button" id="cart-open" type="button"><i data-lucide="shopping-cart"></i><span>Cart</span><strong id="cart-count">0</strong></button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="success-container">
+      <div class="success-icon">
+        <i data-lucide="check-circle"></i>
+      </div>
+      <h1>Payment Successful!</h1>
+      <p class="success-message">Thank you for your order. Your payment has been processed successfully.</p>
+      
+      <div class="order-details">
+        <h2>Order Details</h2>
+        <div id="success-order-items" class="order-items"></div>
+        <div class="order-total">
+          <span>Total Paid</span>
+          <strong id="success-order-total">$0.00</strong>
+        </div>
+        <div class="order-info">
+          <p><strong>Order ID:</strong> <span id="order-id">-</span></p>
+          <p><strong>Date:</strong> <span id="order-date">-</span></p>
+          <p><strong>Payment Method:</strong> <span id="payment-method">-</span></p>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a href="products.html" class="button primary">Continue Shopping</a>
+        <a href="orders.html" class="button">View Orders</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <strong>Electrical Mall</strong> · Secure payments and dependable delivery.
+  </footer>
+</body>
+</html>

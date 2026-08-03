@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Electrical Mall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><i data-lucide="zap"></i></span>
+      <span>Electrical Mall</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="project.html">Project</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-icon">
+            <i data-lucide="user-plus"></i>
+          </div>
+          <h1>Create Account</h1>
+          <p>Join Electrical Mall for a better shopping experience</p>
+        </div>
+        
+        <form class="auth-form" id="register-form">
+          <div class="status-banner" id="register-status" role="status"></div>
+          
+          <label>
+            <span>Full Name</span>
+            <input name="name" type="text" required placeholder="John Doe">
+          </label>
+          
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required placeholder="your@email.com">
+          </label>
+          
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" required placeholder="•••••••••" minlength="6">
+          </label>
+          
+          <label>
+            <span>Confirm Password</span>
+            <input name="confirmPassword" type="password" required placeholder="•••••••••" minlength="6">
+          </label>
+          
+          <label>
+            <span>Phone</span>
+            <input name="phone" type="tel" required placeholder="+233 20 123 4567">
+          </label>
+          
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input name="terms" type="checkbox" required>
+              <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+          </div>
+          
+          <button class="button primary full-width" type="submit">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+          <p>Already have an account? <a href="login.html">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <strong>Electrical Mall</strong> · Secure payments and dependable delivery.
+  </footer>
+</body>
+</html>
